@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="신우 - 안드로이드 개발자 포트폴리오">
+    <meta name="keywords" content="안드로이드 개발자, Kotlin, Java, 포트폴리오">
+    <meta name="author" content="신우">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="신우 - Full-stack Developer">
+    <meta property="og:description" content="Mobile & Web Full-stack Developer | React, Next.js, Kotlin, Java">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wontaek-dev.com">
+
+    <title>신우 - Full-stack Developer</title>
+
+    <!-- Tailwind CSS CDN with Dark Mode Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'dark-bg': '#0a0a0a',
+              'dark-surface': '#1a1a1a',
+              'dark-border': '#2a2a2a',
+              'cyan-accent': '#00D9FF',
+              'cyan-hover': '#00C9EF',
+            },
+            fontFamily: {
+              'sans': ['Inter', 'Noto Sans KR', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+    </style>
+</head>
+<body class="dark bg-dark-bg text-gray-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark-surface/80 backdrop-blur-md border-b border-dark-border z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-cyan-accent to-blue-400 bg-clip-text text-transparent">
+                        신우
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10 mr-4">
+                    <a href="#about" class="nav-link text-white hover:text-cyan-accent transition px-2">소개</a>
+                    <a href="#skills" class="nav-link text-white hover:text-cyan-accent transition px-2">기술</a>
+                    <a href="#projects" class="nav-link text-white hover:text-cyan-accent transition px-2">프로젝트</a>
+                    <a href="#experience" class="nav-link text-white hover:text-cyan-accent transition px-2">경력</a>
+                    <a href="#contact" class="nav-link text-white hover:text-cyan-accent transition px-2">연락처</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-cyan-accent">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 bg-dark-surface/95">
+                <a href="#about" class="block px-4 py-2 text-white hover:text-cyan-accent transition">소개</a>
+                <a href="#skills" class="block px-4 py-2 text-white hover:text-cyan-accent transition">기술</a>
+                <a href="#projects" class="block px-4 py-2 text-white hover:text-cyan-accent transition">프로젝트</a>
+                <a href="#experience" class="block px-4 py-2 text-white hover:text-cyan-accent transition">경력</a>
+                <a href="#contact" class="block px-4 py-2 text-white hover:text-cyan-accent transition">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center bg-dark-bg">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Left Content -->
+                <div class="fade-in-up">
+                    <div class="mb-6">
+                        <h2 class="text-lg font-semibold text-cyan-accent mb-2">
+                            안녕하세요 👋
+                        </h2>
+                        <h1 class="text-5xl sm:text-6xl font-bold text-white mb-4">
+                            신우
+                        </h1>
+                        <div class="text-2xl sm:text-3xl font-semibold text-gray-300 mb-4">
+                            <span class="bg-gradient-to-r from-cyan-accent to-blue-400 bg-clip-text text-transparent">
+                                풀스택 개발자
+                            </span>
+                        </div>
+
+                        <!-- 기술 스택 서브타이틀 -->
+                        <div class="text-sm text-gray-400 space-x-2 mb-6">
+                            <span class="inline-block">JavaScript</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">React</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">Next.js</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">Vue.js</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">Kotlin</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">Java</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">MongoDB</span>
+                            <span class="text-cyan-accent">•</span>
+                            <span class="inline-block">Tailwind CSS</span>
+                        </div>
+                    </div>
+
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+                        18년 이상의 개발 경험을 가진 문제 해결 지향의 개발자입니다.
+                        현대적인 기술 스택으로 모바일과 웹 개발을 전문으로 하고 있으며,
+                        프론트엔드부터 백엔드까지 확장 가능한 애플리케이션을 구축합니다.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-cyan-accent to-blue-500 text-dark-bg rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-accent/50 transition transform hover:scale-105">
+                            연락하기
+                        </a>
+                        <a href="https://wontaek-dev.vercel.app/" target="_blank" class="px-8 py-3 border-2 border-cyan-accent text-cyan-accent rounded-lg font-semibold hover:bg-cyan-accent/10 transition">
+                            프로젝트 보기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Image - 프로필 사진 -->
+                <div class="fade-in-up delay-200">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto">
+                        <!-- 배경 glow 효과 -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-accent/20 to-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+
+                        <!-- 프로필 이미지 -->
+                        <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-cyan-accent/30 shadow-2xl bg-dark-surface flex items-center justify-center">
+                            <img
+                                src="assets/images/profile/profile.webp"
+                                alt="신우 프로필"
+                                class="w-full h-full object-cover"
+                                loading="eager"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                            />
+                            <!-- Fallback placeholder -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center text-6xl" style="display: none;">
+                                👨‍💻
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-surface">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center fade-in-up">나에 대해</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- About Card 1 - Master of Science in IT -->
+                <div class="fade-in-up p-8 bg-dark-bg border border-dark-border rounded-2xl hover:border-cyan-accent/50 transition duration-300 hover:scale-105">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-accent to-blue-500 rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                        <svg class="w-7 h-7 text-dark-bg" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.5 1.5H5.75A2.25 2.25 0 003.5 3.75v12.5A2.25 2.25 0 005.75 18.5h8.5a2.25 2.25 0 002.25-2.25V6.5m-11-5v3.5m7-3.5v3.5M3.5 9.5h13"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">IT 석사 학위</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        정보기술 분야의 고등 학위. 소프트웨어 공학 원리와 현대적 개발 관행에 대한 깊은 이해.
+                    </p>
+                </div>
+
+                <!-- About Card 2 - Specializing in React & Next.js -->
+                <div class="fade-in-up p-8 bg-dark-bg border border-dark-border rounded-2xl hover:border-cyan-accent/50 transition duration-300 hover:scale-105 delay-100" style="animation-delay: 100ms;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-accent to-blue-500 rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                        <svg class="w-7 h-7 text-dark-bg" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 3a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 11.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.471 1.128A1 1 0 0115 13.5a1 1 0 01-.471 1.128A1 1 0 0114 14.5h-4m0-13v1.323l-3.954 1.582-1.599-.8a1 1 0 11-.894 1.79l1.233.616-1.738 5.42a1 1 0 01-.471 1.128A1 1 0 015 13.5a1 1 0 01-.471 1.128A1 1 0 014 14.5h4m6-11a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">React & Next.js 전문가</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        현대적 React 생태계 전문가. Next.js, TypeScript와 최신 도구를 활용하여 고성능 웹 애플리케이션을 구축합니다.
+                    </p>
+                </div>
+
+                <!-- About Card 3 - Love Working in Team -->
+                <div class="fade-in-up p-8 bg-dark-bg border border-dark-border rounded-2xl hover:border-cyan-accent/50 transition duration-300 hover:scale-105 delay-200" style="animation-delay: 200ms;">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-accent to-blue-500 rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                        <svg class="w-7 h-7 text-dark-bg" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.3A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">팀 협업을 즐기는 개발자</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        협업 지향적 마인드와 뛰어난 소통 능력을 갖추고 있습니다. 개발 팀 리드 경험과 후배 개발자 멘토링 경험이 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center fade-in-up">기술 스택</h2>
+
+            <div class="space-y-12">
+                <!-- Languages -->
+                <div class="fade-in-up">
+                    <h3 class="text-2xl font-semibold text-gray-300 mb-6">프로그래밍 언어</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🎯</span>
+                            </div>
+                            <p class="font-semibold text-white">Kotlin</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">☕</span>
+                            </div>
+                            <p class="font-semibold text-white">Java</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🍎</span>
+                            </div>
+                            <p class="font-semibold text-white">Swift</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">⚛️</span>
+                            </div>
+                            <p class="font-semibold text-white">JavaScript</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">💚</span>
+                            </div>
+                            <p class="font-semibold text-white">SQL</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Libraries -->
+                <div class="fade-in-up delay-100" style="animation-delay: 100ms;">
+                    <h3 class="text-2xl font-semibold text-gray-300 mb-6">프레임워크 & 라이브러리</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🤖</span>
+                            </div>
+                            <p class="font-semibold text-white">Android</p>
+                            <p class="text-sm text-gray-400">전문</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🎨</span>
+                            </div>
+                            <p class="font-semibold text-white">Compose</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">⚡</span>
+                            </div>
+                            <p class="font-semibold text-white">Coroutines</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🔄</span>
+                            </div>
+                            <p class="font-semibold text-white">RxJava</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">📡</span>
+                            </div>
+                            <p class="font-semibold text-white">Retrofit</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">💾</span>
+                            </div>
+                            <p class="font-semibold text-white">Room</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🎯</span>
+                            </div>
+                            <p class="font-semibold text-white">Hilt/Dagger2</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">⚙️</span>
+                            </div>
+                            <p class="font-semibold text-white">Spring Boot</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">⚛️</span>
+                            </div>
+                            <p class="font-semibold text-white">React</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🚀</span>
+                            </div>
+                            <p class="font-semibold text-white">React Native</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="fade-in-up delay-200" style="animation-delay: 200ms;">
+                    <h3 class="text-2xl font-semibold text-gray-300 mb-6">개발 도구 & 서비스</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🔧</span>
+                            </div>
+                            <p class="font-semibold text-white">Android Studio</p>
+                            <p class="text-sm text-gray-400">전문</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🍎</span>
+                            </div>
+                            <p class="font-semibold text-white">Xcode</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🔀</span>
+                            </div>
+                            <p class="font-semibold text-white">Git/GitHub</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🔥</span>
+                            </div>
+                            <p class="font-semibold text-white">Firebase</p>
+                            <p class="text-sm text-gray-400">상급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">☁️</span>
+                            </div>
+                            <p class="font-semibold text-white">AWS</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🐘</span>
+                            </div>
+                            <p class="font-semibold text-white">MySQL</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🔵</span>
+                            </div>
+                            <p class="font-semibold text-white">MSSQL</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">📦</span>
+                            </div>
+                            <p class="font-semibold text-white">Docker</p>
+                            <p class="text-sm text-gray-400">기초</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">⚙️</span>
+                            </div>
+                            <p class="font-semibold text-white">Jenkins</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-badge">
+                                <span class="text-2xl">🚀</span>
+                            </div>
+                            <p class="font-semibold text-white">Fastlane</p>
+                            <p class="text-sm text-gray-400">중급</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-bg">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-white mb-4 text-center fade-in-up">내 프로젝트</h2>
+            <p class="text-center text-gray-400 mb-8 fade-in-up delay-100" style="animation-delay: 100ms;">최근 프로젝트를 확인해보세요</p>
+
+            <!-- Project Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in-up delay-200" style="animation-delay: 200ms;">
+                <button class="project-filter active px-6 py-2 rounded-lg bg-cyan-accent text-dark-bg font-semibold transition" data-category="all">
+                    전체
+                </button>
+                <button class="project-filter px-6 py-2 rounded-lg bg-dark-surface border border-dark-border text-white hover:border-cyan-accent hover:text-cyan-accent transition" data-category="mobile">
+                    모바일
+                </button>
+                <button class="project-filter px-6 py-2 rounded-lg bg-dark-surface border border-dark-border text-white hover:border-cyan-accent hover:text-cyan-accent transition" data-category="web">
+                    웹
+                </button>
+                <button class="project-filter px-6 py-2 rounded-lg bg-dark-surface border border-dark-border text-white hover:border-cyan-accent hover:text-cyan-accent transition" data-category="hybrid">
+                    하이브리드
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 - SKT A.PET -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 0ms;" data-category="mobile">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">🐾</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">2025.06 - 12</div>
+                        <h3 class="text-xl font-bold text-white mb-2">SKT A.PET</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            백엔드 알림 시스템 개선 및 모바일 앱(Android/iOS) 개발. 500명 이상의 동시 사용자를 지원하는 푸시 알림 시스템 구축.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Kotlin</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Firebase</span>
+                        </div>
+                        <a href="#" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">상세보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 - 그리스 교통카드 검증 -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 100ms;" data-category="mobile">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 via-purple-600 to-purple-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">🚌</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">2024.06 - 25.04</div>
+                        <h3 class="text-xl font-bold text-white mb-2">그리스 교통카드 검증 시스템</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            NFC/EMV 기반 대중교통 카드 검증 시스템. Google Wallet 연동, 170개 이상의 유닛 테스트 작성. 아테네 지하철 등에 적용됨.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Java</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">NFC/EMV</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">TDD</span>
+                        </div>
+                        <a href="#" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">상세보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 - 롯데 이커머스 -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 200ms;" data-category="mobile">
+                    <div class="h-48 bg-gradient-to-br from-emerald-500 via-emerald-600 to-emerald-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">🛍️</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">2020.07 - 23.06</div>
+                        <h3 class="text-xl font-bold text-white mb-2">롯데홈쇼핑/On 앱</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            대규모 이커머스 플랫폼 개발. MVVM 아키텍처 기반 신규 모듈 설계, RxJava/Coroutines 비동기 처리, 다중 모듈 구조 적용.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Kotlin</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">MVVM</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Multi-Module</span>
+                        </div>
+                        <a href="#" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 - TitanIoT 스마트홈 -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 300ms;" data-category="mobile">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 via-indigo-600 to-indigo-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">🏠</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">2017.01 - 18.02</div>
+                        <h3 class="text-xl font-bold text-white mb-2">TitanIoT 스마트홈</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Zigbee 기반 IoT 디바이스 제어 시스템. 조명, 콘센트, 도어락, 센서 등 다양한 기기 통합. Firebase Realtime Database 활용.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Kotlin</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Zigbee</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Firebase</span>
+                        </div>
+                        <a href="#" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 5 - 카드 검증 백엔드 -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 400ms;" data-category="hybrid">
+                    <div class="h-48 bg-gradient-to-br from-pink-500 via-pink-600 to-pink-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">💳</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">2024.12 - 25.04</div>
+                        <h3 class="text-xl font-bold text-white mb-2">CBT 카드 검증 백엔드</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            Contact-Based Ticket(CBT) 카드의 다양한 교통 패스 유형 검증 로직. TDD 기반 개발로 170개 이상의 유닛 테스트 작성.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Spring Boot</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">JUnit</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Git</span>
+                        </div>
+                        <a href="#" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 6 - 포트폴리오 웹사이트 -->
+                <div class="fade-in-up project-card bg-dark-surface border border-dark-border rounded-2xl overflow-hidden hover:border-cyan-accent/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-accent/30 hover:bg-dark-surface/80" style="animation-delay: 500ms;" data-category="web">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 via-cyan-600 to-cyan-700 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                        <span class="text-6xl relative z-10 group-hover:scale-125 transition duration-300">🌐</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="inline-block px-3 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-full text-xs font-bold mb-3">최신 프로젝트</div>
+                        <h3 class="text-xl font-bold text-white mb-2">포트폴리오 웹사이트</h3>
+                        <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                            React와 Tailwind CSS를 활용한 반응형 포트폴리오 웹사이트. Vercel에 배포되어 있으며 CI/CD가 적용되어 있습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">React</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Tailwind</span>
+                            <span class="px-2 py-1 bg-cyan-accent/10 border border-cyan-accent/30 text-cyan-accent rounded-lg text-xs font-medium">Vercel</span>
+                        </div>
+                        <a href="https://wontaek-dev.vercel.app/" target="_blank" class="inline-block text-cyan-accent font-semibold hover:text-cyan-hover text-sm">상세보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-surface">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-white mb-12 text-center fade-in-up">경력</h2>
+
+            <div class="space-y-8">
+                <!-- Experience Item 1 - SKT -->
+                <div class="fade-in-up experience-item">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-32 flex-shrink-0">
+                            <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-bold text-sm">
+                                2025.06 - 12
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-dark-bg p-6 rounded-2xl border border-dark-border border-l-4 border-l-cyan-accent">
+                            <h3 class="text-xl font-bold text-white">SKT</h3>
+                            <p class="text-cyan-accent font-semibold mt-2">백엔드 개발</p>
+                            <p class="text-gray-400 mt-2">
+                                에이닷펫 백엔드 알림 시스템 개선 및 유지보수 업무를 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 - 겟지스튜디오 -->
+                <div class="fade-in-up experience-item delay-100" style="animation-delay: 100ms;">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-32 flex-shrink-0">
+                            <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-bold text-sm">
+                                2025.05
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-dark-bg p-6 rounded-2xl border border-dark-border border-l-4 border-l-cyan-accent">
+                            <h3 class="text-xl font-bold text-white">겟지스튜디오</h3>
+                            <p class="text-cyan-accent font-semibold mt-2">모바일 개발</p>
+                            <p class="text-gray-400 mt-2">
+                                안드로이드 애플리케이션 개발 및 최적화 업무를 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 - LG CNS (2024.06 - 2025.04) -->
+                <div class="fade-in-up experience-item delay-200" style="animation-delay: 200ms;">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-32 flex-shrink-0">
+                            <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-bold text-sm">
+                                2024.06 - 25.04
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-dark-bg p-6 rounded-2xl border border-dark-border border-l-4 border-l-cyan-accent">
+                            <h3 class="text-xl font-bold text-white">LG CNS</h3>
+                            <p class="text-cyan-accent font-semibold mt-2">모바일 & 백엔드 개발</p>
+                            <p class="text-gray-400 mt-2">
+                                엔터프라이즈급 모바일 애플리케이션 개발 및 백엔드 시스템 구축을 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 - LG CNS (2024.01 - 2024.04) -->
+                <div class="fade-in-up experience-item delay-300" style="animation-delay: 300ms;">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-32 flex-shrink-0">
+                            <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-bold text-sm">
+                                2024.01 - 04
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-dark-bg p-6 rounded-2xl border border-dark-border border-l-4 border-l-cyan-accent">
+                            <h3 class="text-xl font-bold text-white">LG CNS</h3>
+                            <p class="text-cyan-accent font-semibold mt-2">모바일 개발</p>
+                            <p class="text-gray-400 mt-2">
+                                모바일 애플리케이션 개발 및 유지보수를 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 5 - 롯데홈쇼핑 (2022.10 - 2023.06) -->
+                <div class="fade-in-up experience-item delay-400" style="animation-delay: 400ms;">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-32 flex-shrink-0">
+                            <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-bold text-sm">
+                                2022.10 - 23.06
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-dark-bg p-6 rounded-2xl border border-dark-border border-l-4 border-l-cyan-accent">
+                            <h3 class="text-xl font-bold text-white">롯데홈쇼핑</h3>
+                            <p class="text-cyan-accent font-semibold mt-2">모바일 개발</p>
+                            <p class="text-gray-400 mt-2">
+                                이커머스 플랫폼 모바일 애플리케이션 개발 및 유지보수를 담당했습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Show More Button -->
+                <div class="text-center fade-in-up">
+                    <button id="show-more-exp" class="px-6 py-2 border-2 border-cyan-accent text-cyan-accent rounded-lg font-semibold hover:bg-cyan-accent/10 transition">
+                        경력 더 보기 +
+                    </button>
+                </div>
+
+                <!-- Hidden Experiences -->
+                <div id="hidden-experiences" class="hidden space-y-8">
+                    <!-- Experience Item 6 - 티머니 -->
+                    <div class="fade-in-up experience-item">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2023.08 - 12
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">티머니</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    교통카드 관련 안드로이드 애플리케이션 개발을 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 7 - LG CNS (2021.04 - 2022.09) -->
+                    <div class="fade-in-up experience-item delay-100" style="animation-delay: 100ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2021.04 - 22.09
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">LG CNS</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발, 리액트 네이티브 개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    크로스플랫폼 모바일 애플리케이션 개발 및 안드로이드 네이티브 개발을 병행했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 8 - 롯데홈쇼핑 (2020.11 - 2021.02) -->
+                    <div class="fade-in-up experience-item delay-200" style="animation-delay: 200ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2020.11 - 21.02
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">롯데홈쇼핑</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    이커머스 플랫폼 모바일 애플리케이션 개발을 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 9 - 롯데E커머스 -->
+                    <div class="fade-in-up experience-item delay-300" style="animation-delay: 300ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2020.07 - 11
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">롯데E커머스</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    이커머스 플랫폼 모바일 애플리케이션 개발 및 유지보수를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 10 - LG전자 -->
+                    <div class="fade-in-up experience-item">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2019.05 - 20.06
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">LG전자</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    LG전자 안드로이드 애플리케이션 개발 및 유지보수를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 11 - 한신 -->
+                    <div class="fade-in-up experience-item delay-100" style="animation-delay: 100ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2019.04 - 05
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">한신</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">IOS 개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    iOS 애플리케이션 개발 업무를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 12 - 코나아이 -->
+                    <div class="fade-in-up experience-item delay-200" style="animation-delay: 200ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2018.02 - 19.04
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">코나아이</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    모바일 애플리케이션 개발 및 유지보수를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 13 - 타이탄플랫폼 -->
+                    <div class="fade-in-up experience-item delay-300" style="animation-delay: 300ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2017.01 - 18.02
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">타이탄플랫폼</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    안드로이드 애플리케이션 개발 및 유지보수를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 14 - 이껜눙 -->
+                    <div class="fade-in-up experience-item">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2016.09 - 11
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">이껜눙</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    안드로이드 애플리케이션 개발을 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 15 - 티비스톰 -->
+                    <div class="fade-in-up experience-item delay-100" style="animation-delay: 100ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2013.05 - 16.09
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">티비스톰</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    다양한 모바일 애플리케이션 개발 프로젝트에 참여했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 16 - 파인원커뮤니케이션즈 -->
+                    <div class="fade-in-up experience-item delay-200" style="animation-delay: 200ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2010.12 - 13.02
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">파인원커뮤니케이션즈</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">안드로이드 APP개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    안드로이드 초기 개발 단계부터 다양한 프로젝트 경험을 쌓았습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Item 17 - 유엘에프 -->
+                    <div class="fade-in-up experience-item delay-300" style="animation-delay: 300ms;">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="md:w-32 flex-shrink-0">
+                                <div class="inline-block px-4 py-2 bg-cyan-accent/20 border border-cyan-accent/30 text-cyan-accent rounded-lg font-semibold">
+                                    2007.08 - 09.10
+                                </div>
+                            </div>
+                            <div class="flex-1 bg-dark-bg p-6 rounded-lg border border-dark-border border-l-4 border-l-cyan-accent">
+                                <h3 class="text-xl font-bold text-white">유엘에프</h3>
+                                <p class="text-cyan-accent font-semibold mt-2">인턴, Grails, JAVA, JSP 개발</p>
+                                <p class="text-gray-400 mt-2">
+                                    Grails, JAVA, JSP를 활용한 웹 개발 업무를 담당했습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-cyan-600 via-blue-600 to-purple-600">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-8 fade-in-up">연락하기</h2>
+            <p class="text-xl text-white/80 mb-12 fade-in-up delay-100" style="animation-delay: 100ms;">
+                함께 멋진 프로젝트를 만들어봅시다!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Email -->
+                <div class="fade-in-up delay-200" style="animation-delay: 200ms;">
+                    <a href="mailto:wontaek.woo@gmail.com" class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white p-8 rounded-xl transition transform hover:scale-105 flex flex-col items-center gap-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <div>
+                            <p class="font-semibold">이메일</p>
+                            <p class="text-sm">wontaek.woo@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Phone -->
+                <div class="fade-in-up delay-300" style="animation-delay: 300ms;">
+                    <a href="tel:01068010884" class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white p-8 rounded-xl transition transform hover:scale-105 flex flex-col items-center gap-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <div>
+                            <p class="font-semibold">휴대폰</p>
+                            <p class="text-sm">010-6801-0884</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="fade-in-up delay-400" style="animation-delay: 400ms;">
+                    <a href="https://github.com" target="_blank" class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white p-8 rounded-xl transition transform hover:scale-105 flex flex-col items-center gap-4">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        <div>
+                            <p class="font-semibold">GitHub</p>
+                            <p class="text-sm">프로필 방문</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-surface border-t border-dark-border text-gray-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- About -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">신우</h3>
+                    <p class="text-gray-400">
+                        18년 이상의 개발 경험을 갖춘 풀스택 개발자입니다.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">빠른 이동</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">홈</a></li>
+                        <li><a href="#about" class="hover:text-white transition">소개</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">프로젝트</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">연락처</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">소셜</h3>
+                    <div class="flex gap-4">
+                        <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-white transition">GitHub</a>
+                        <a href="mailto:wontaek.woo@gmail.com" class="text-gray-400 hover:text-white transition">이메일</a>
+                        <a href="https://wontaek-dev.vercel.app/" target="_blank" class="text-gray-400 hover:text-white transition">포트폴리오</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-dark-border pt-8">
+                <p class="text-center text-gray-400">
+                    © 2025 신우. 모든 권리 보유.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
